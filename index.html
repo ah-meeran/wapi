@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>QuickBite Voice Support</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff7a18, #ffb347);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      text-align: center;
+      width: 350px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      color: #ff6b00;
+    }
+
+    p {
+      color: #555;
+      font-size: 15px;
+      margin-bottom: 25px;
+    }
+
+    .info {
+      font-size: 13px;
+      color: #888;
+      margin-top: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ffe5d0;
+      color: #ff6b00;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="badge">AI Voice Support</div>
+    <h1>QuickBite</h1>
+    <p>
+      Talk to our voice assistant for help with:<br>
+      • Order status<br>
+      • Delivery delay<br>
+      • Missing / wrong items<br>
+      • Order cancellation
+    </p>
+
+    <div class="info">
+      Click the voice button to start speaking
+    </div>
+  </div>
+
+  <script>
+    var vapiInstance = null;
+    const assistant = "193fde8d-4a80-45db-817d-d6963edb235c";
+    const apiKey = "fbdf0492-0f70-40e6-a6a7-5c52f24b1ad5";
+    const buttonConfig = {
+      position: "bottom-right"
+    };
+
+    (function (d, t) {
+      var g = document.createElement(t),
+          s = d.getElementsByTagName(t)[0];
+      g.src = "https://cdn.jsdelivr.net/gh/VapiAI/html-script-tag@latest/dist/assets/index.js";
+      g.defer = true;
+      g.async = true;
+      s.parentNode.insertBefore(g, s);
+
+      g.onload = function () {
+        vapiInstance = window.vapiSDK.run({
+          apiKey: apiKey,
+          assistant: assistant,
+          config: buttonConfig,
+        });
+      };
+    })(document, "script");
+  </script>
+
+</body>
+</html>
